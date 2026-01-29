@@ -28,6 +28,11 @@ cp -R dist/OpenInHelix.app /Applications/
 
 ## Requirements
 
+### Runtime
 - macOS 12.0+
 - Helix editor installed (`hx` in `/opt/homebrew/bin/`, `/usr/local/bin/`, or `~/.cargo/bin/`)
-- Terminal.app (default macOS terminal)
+- Terminal.app, Ghostty, or iTerm
+
+### Build
+- Xcode Command Line Tools (`xcode-select --install`)
+- librsvg (`brew install librsvg`)
