@@ -61,6 +61,52 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     var preferencesWindow: PreferencesWindow?
     var didOpenFiles = false
     
+    func applicationDidFinishLaunching(_ notification: Notification) {
+        setupMenu()
+        
+        // Check command line args for testing
+        let args = Array(CommandLine.arguments.dropFirst())
+        if !args.isEmpty {
+            didOpenFiles = true
+            for arg in args {
+                openInTerminal(arg)
+            }
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
+                NSApp.terminate(nil)
+            }
+            return
+        }
+        
+        // If launched without files, show preferences
+        DispatchQueue.main.async {
+            if !self.didOpenFiles {
+                self.showPreferences()
+            }
+        }
+    }
+    
+    func setupMenu() {
+        let mainMenu = NSMenu()
+        
+        // App menu
+        let appMenu = NSMenu()
+        let appMenuItem = NSMenuItem()
+        appMenuItem.submenu = appMenu
+        
+        appMenu.addItem(withTitle: "About OpenInHelix", action: #selector(NSApplication.orderFrontStandardAboutPanel(_:)), keyEquivalent: "")
+        appMenu.addItem(NSMenuItem.separator())
+        appMenu.addItem(withTitle: "Preferences…", action: #selector(showPreferencesMenu), keyEquivalent: ",")
+        appMenu.addItem(NSMenuItem.separator())
+        appMenu.addItem(withTitle: "Quit OpenInHelix", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
+        
+        mainMenu.addItem(appMenuItem)
+        NSApp.mainMenu = mainMenu
+    }
+    
+    @objc func showPreferencesMenu() {
+        showPreferences()
+    }
+    
     func application(_ application: NSApplication, open urls: [URL]) {
         didOpenFiles = true
         for url in urls {
@@ -87,28 +133,6 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         didOpenFiles = true
         openInTerminal(filename)
         return true
-    }
-    
-    func applicationDidFinishLaunching(_ notification: Notification) {
-        // Check command line args for testing
-        let args = Array(CommandLine.arguments.dropFirst())
-        if !args.isEmpty {
-            didOpenFiles = true
-            for arg in args {
-                openInTerminal(arg)
-            }
-            DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
-                NSApp.terminate(nil)
-            }
-            return
-        }
-        
-        // If launched without files, show preferences
-        DispatchQueue.main.async {
-            if !self.didOpenFiles {
-                self.showPreferences()
-            }
-        }
     }
     
     func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
