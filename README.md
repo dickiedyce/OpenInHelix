@@ -1,5 +1,7 @@
 # OpenInHelix
 
+<img src="App/icon.svg" width="128" height="128" alt="OpenInHelix icon">
+
 Minimal macOS app that opens files in the Helix editor via Terminal when double-clicked in Finder.
 
 ## Build
